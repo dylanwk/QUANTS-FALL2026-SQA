@@ -1,0 +1,11 @@
+parser.keyMiner                   21 crashing cases out of 400
+parser.getKeyRecursively          21 crashing cases out of 400
+parser.getValuesRecursively       23 crashing cases out of 400
+parser.getValsFromKey             25 crashing cases out of 400
+parser.getSingleDict4MultiDocs    74 crashing cases out of 400
+parser.find_json_path_keys        83 crashing cases out of 400
+parser.loadMultiYAML              17 crashing cases out of 400
+scanner.checkIfValidSecret         0 crashing cases out of 400
+scanner.scanForSecrets            21 crashing cases out of 400
+scanner.runScanner               400 crashing cases out of 400
+14 unique crashes written to fuzz-crashes.csv
