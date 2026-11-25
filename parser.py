@@ -14,6 +14,9 @@ import pathlib as pl
 import re
 import subprocess
 import os
+import myLogger
+
+logger = myLogger.getLogger()
 
 #update basepath
 base_path = r" "
@@ -105,6 +108,7 @@ def checkIfValidK8SYaml(path2yaml):
     else: 
         if ( constants.API_V_KEYNAME in temp_ ) and (constants.KIND_KEY_NAME in temp_):
             val2ret = True 
+    logger.info('file=%s | valid_k8s=%s', path2yaml, val2ret)
     return val2ret
 
 
@@ -155,10 +159,15 @@ def checkParseError( path_script ):
         except UnicodeDecodeError as err_: 
             flag = False
             print( constants.YAML_SKIPPING_TEXT  )
+    if flag:
+        logger.info('file=%s | parse=OK', path_script)
+    else:
+        logger.warning('file=%s | parse=FAILED', path_script)
     return flag
 
 def loadMultiYAML( script_ ):
     dicts2ret = []  
+    logger.info('file=%s | status=reading', script_)
     with open(script_, constants.FILE_READ_FLAG  ) as yml_content :
         yaml = ruamel.yaml.YAML()
         yaml.default_flow_style = False      
@@ -169,10 +178,13 @@ def loadMultiYAML( script_ ):
                 dicts2ret.append( d_ )
         except ruamel.yaml.parser.ParserError as parse_error:
             print(constants.YAML_SKIPPING_TEXT)           
+            logger.warning('file=%s | error=ParserError', script_)
         except ruamel.yaml.error.YAMLError as exc:
             print( constants.YAML_SKIPPING_TEXT  )    
+            logger.warning('file=%s | error=%s', script_, type(exc).__name__)
         except UnicodeDecodeError as err_: 
             print( constants.YAML_SKIPPING_TEXT  )
+            logger.warning('file=%s | error=UnicodeDecodeError', script_)
         
         path = find_json_path_keys(dicts2ret)
         #print(dicts2ret)
@@ -196,6 +208,7 @@ def loadMultiYAML( script_ ):
             #     print(type(d))
                 
         #print(dicts2ret)
+    logger.info('file=%s | documents_loaded=%d', script_, len(dicts2ret))
     return dicts2ret
 
 

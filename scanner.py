@@ -12,6 +12,9 @@ import numpy as np
 import json
 from sarif_om import *
 from jschema_to_python.to_json import to_json
+import myLogger
+
+logger = myLogger.getLogger()
 
 '''Global SarifLog Object definition and Rule definition for SLI-KUBE. Rule IDs are ordered by the sequence as it appears in the TOSEM paper'''
 
@@ -68,6 +71,7 @@ def getYAMLFiles(path_to_dir):
            if(os.path.exists(full_p_file)):
              if (full_p_file.endswith( constants.YML_EXTENSION  )  or full_p_file.endswith( constants.YAML_EXTENSION  )  ):
                valid_.append(full_p_file)
+    logger.info('dir=%s | exists=%s | yaml_files=%d', path_to_dir, os.path.isdir(path_to_dir), len(valid_))
     return valid_ 
 
 def isValidUserName(uName): 
@@ -179,6 +183,11 @@ def scanForSecrets(yaml_d):
         if( len(unameList) > 0  )  or ( len(passwList) > 0  ) or ( len(keyList) > 0  ) :
             dic2ret_secret[key_] =  ( unameList, passwList, keyList ) 
     # print(dic2ret_secret)
+    # log which keys hold secrets, never the secret values
+    if dic2ret_secret:
+        logger.warning('hard-coded secrets found | keys=%s', list(dic2ret_secret.keys()))
+    else:
+        logger.info('no hard-coded secrets | keys_checked=%d', len(key_lis))
     return dic2ret_secret
 
 
@@ -226,6 +235,10 @@ def scanForOverPrivileges(script_path):
                                 location = Location(physical_location=PhysicalLocation(artifact_location=ArtifactLocation(uri=script_path),region = Region(start_line =line)))
                                 result.locations = [location]
                                 run.results.append(result)
+    if privi_dict_return:
+        logger.warning('file=%s | privileged containers=%d', script_path, len(privi_dict_return))
+    else:
+        logger.info('file=%s | privileged containers=0', script_path)
     return privi_dict_return 
 
 def getItemFromSecret( dict_sec, pos ): 
@@ -245,6 +258,7 @@ def scanSingleManifest( path_to_script ):
     it can only do taint tracking for secrets and over privileges 
     '''
     checkVal = parser.checkIfValidK8SYaml( path_to_script )
+    logger.info('file=%s | status=scanning | valid_k8s=%s', path_to_script, checkVal)
     # print(checkVal) 
     # initializing 
     within_secret_ = []
@@ -633,6 +647,7 @@ def scanDockerSock(path_script ):
 
 def runScanner(dir2scan):
     all_content   = [] 
+    logger.info('dir=%s | status=scan started', dir2scan)
     all_yml_files = getYAMLFiles(dir2scan)
     val_cnt       = 0 
     for yml_ in all_yml_files:
@@ -728,14 +743,17 @@ def runScanner(dir2scan):
             else:
                 print("Invalid YAML --> ",yml_)
                 invalid_yaml.append(yml_)
+                logger.warning('file=%s | skipped=invalid YAML', yml_)
         else:
             print(" Weird YAML --> ",yml_)
             weird_yaml.append(yml_)
+            logger.info('file=%s | skipped=not a manifest', yml_)
 
         sarif_json = to_json(sarif_log)
         #print(sarif_json)       
 
 
+    logger.info('dir=%s | status=scan finished | files=%d | analyzed=%d', dir2scan, len(all_yml_files), val_cnt)
     return all_content, sarif_json
 
 
@@ -973,6 +991,10 @@ def scanForHTTP( path2script ):
                          
     
     # print(sh_files_configmaps) 
+    if http_count > 0:
+        logger.warning('file=%s | insecure HTTP found=%d', path2script, http_count)
+    else:
+        logger.info('file=%s | insecure HTTP found=0', path2script)
     return sh_files_configmaps
 
 def scanForUnconfinedSeccomp(path_script ):

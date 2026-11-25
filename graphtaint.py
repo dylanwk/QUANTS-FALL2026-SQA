@@ -6,6 +6,9 @@ Construct taint graphs based on weakness types
 import constants
 import parser 
 import os 
+import myLogger
+
+logger = myLogger.getLogger()
 from itertools import combinations
 
 def getYAMLFiles(path_to_dir):
@@ -102,6 +105,9 @@ def mineSecretGraph( path2script, yaml_dict , secret_dict ):
                     within_match_head = hierarchy_list[0]
     valid_taints = getValidTaints( templ_match_list ) 
     # print( within_match_head ) 
+    # only counts are logged, never the secret values
+    logger.info('file=%s | secret_keys=%d | template_matches=%d | valid_taints=%d',
+                path2script, len(secret_dict), len(templ_match_list), len(valid_taints))
     return within_match_head, templ_match_list, valid_taints 
 
 

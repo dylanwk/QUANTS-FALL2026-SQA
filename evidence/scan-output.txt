@@ -1,0 +1,474 @@
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/tasks.main.yml
+Invalid YAML -->  TEST_ARTIFACTS/tasks.main.yml
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/start_vault_temp.yaml
+Invalid YAML -->  TEST_ARTIFACTS/start_vault_temp.yaml
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/fp.no.reso10.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/fp.no.reso10.yaml COUNT: TEST_ARTIFACTS/fp.no.reso10.yaml1
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+This is the mapping for the Key spec ---> .spec
+get absent network policy count
+This is the mapping for the Key spec ---> .spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/tp.host.net2.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/tp.host.net2.yaml COUNT: TEST_ARTIFACTS/tp.host.net2.yaml2
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+get absent network policy count
+This is the mapping for the Key spec ---> .spec.template.spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+This is the mapping for the Key hostNetwork ---> .spec.template.spec.hostNetwork
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/ANOTHER.DOCKERSOCK.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/ANOTHER.DOCKERSOCK.yaml COUNT: TEST_ARTIFACTS/ANOTHER.DOCKERSOCK.yaml3
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+This is the mapping for the Key spec ---> .spec.template.spec
+get absent network policy count
+This is the mapping for the Key spec ---> .spec.template.spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+This is the mapping for the Key mountPath ---> .spec.template.spec.containers[0].volumeMounts[1].mountPath
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/php.roll.present.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/php.roll.present.yaml COUNT: TEST_ARTIFACTS/php.roll.present.yaml4
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+get absent network policy count
+This is the mapping for the Key spec ---> .spec.template.spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/absent.ingress.yaml
+Invalid YAML -->  TEST_ARTIFACTS/absent.ingress.yaml
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/fp_secu_context_miss.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/fp_secu_context_miss.yaml COUNT: TEST_ARTIFACTS/fp_secu_context_miss.yaml5
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+get absent network policy count
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/fp.no.reso1.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/fp.no.reso1.yaml COUNT: TEST_ARTIFACTS/fp.no.reso1.yaml6
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+This is the mapping for the Key spec ---> .spec.template.spec
+get absent network policy count
+This is the mapping for the Key spec ---> .spec.template.spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/fp.no.reso2.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/fp.no.reso2.yaml COUNT: TEST_ARTIFACTS/fp.no.reso2.yaml7
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+This is the mapping for the Key spec ---> .spec.template.spec
+get absent network policy count
+This is the mapping for the Key spec ---> .spec.template.spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/no.kind.yaml
+Invalid YAML -->  TEST_ARTIFACTS/no.kind.yaml
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/fp.no.reso6.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/fp.no.reso6.yaml COUNT: TEST_ARTIFACTS/fp.no.reso6.yaml8
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+ THIS IS HTTP KEY ---->  value
+This is the mapping for the Key value ---> .spec.template.spec.containers[0].env[2].value
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+This is the mapping for the Key spec ---> .spec
+get absent network policy count
+This is the mapping for the Key spec ---> .spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/keycloak.values.yaml
+Invalid YAML -->  TEST_ARTIFACTS/keycloak.values.yaml
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/host-ipc-pid-true.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/host-ipc-pid-true.yaml COUNT: TEST_ARTIFACTS/host-ipc-pid-true.yaml9
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+This is the mapping for the Key spec ---> .spec
+get use of default namespace
+get missing resource limit
+This is the mapping for the Key spec ---> .spec
+get absent rolling update count
+get absent network policy count
+This is the mapping for the Key spec ---> .spec
+ get hostPIDs where True is assigned 
+This is the mapping for the Key hostPID ---> .spec.hostPID
+get hostIPCs where True is assigned
+This is the mapping for the Key hostIPC ---> .spec.hostIPC
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/bakis.rs.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/bakis.rs.yaml COUNT: TEST_ARTIFACTS/bakis.rs.yaml10
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+get absent network policy count
+This is the mapping for the Key spec ---> .spec.template.spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/dataimage.airflowimage.manifests.deployment.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/dataimage.airflowimage.manifests.deployment.yaml COUNT: TEST_ARTIFACTS/dataimage.airflowimage.manifests.deployment.yaml11
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+This is the mapping for the Key namespace ---> .metadata.namespace
+get missing resource limit
+get absent rolling update count
+This is the mapping for the Key spec ---> .spec.template.spec
+get absent network policy count
+This is the mapping for the Key spec ---> .spec.template.spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/docker.sock.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/docker.sock.yaml COUNT: TEST_ARTIFACTS/docker.sock.yaml12
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+get absent network policy count
+This is the mapping for the Key spec ---> .spec.template.spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+This is the mapping for the Key mountPath ---> .spec.template.spec.containers[0].volumeMounts[4].mountPath
+scan for hostNetwork where True is assigned 
+This is the mapping for the Key hostNetwork ---> .spec.template.spec.hostNetwork
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/kubecf.values.yaml
+Invalid YAML -->  TEST_ARTIFACTS/kubecf.values.yaml
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/fp.http.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/fp.http.yaml COUNT: TEST_ARTIFACTS/fp.http.yaml13
+get valid taint secrets
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+get absent network policy count
+This is the mapping for the Key spec ---> .spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/special.secret1.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/special.secret1.yaml COUNT: TEST_ARTIFACTS/special.secret1.yaml14
+get valid taint secrets
+This is the mapping for the Key postgresql-user ---> .data.postgresql-user
+8
+This is the mapping for the Key postgresql-password ---> .data.postgresql-password
+16
+This is the mapping for the Key rabbitmq-user ---> .data.rabbitmq-user
+23
+This is the mapping for the Key rabbitmq-password ---> .data.rabbitmq-password
+31
+get privileged security contexts
+get insecure HTTP
+get missing security context
+get use of default namespace
+get missing resource limit
+get absent rolling update count
+get absent network policy count
+This is the mapping for the Key spec ---> .spec
+ get hostPIDs where True is assigned 
+get hostIPCs where True is assigned
+scan for docker sock paths: /var.run/docker.sock
+scan for hostNetwork where True is assigned 
+scan for CAP SYS
+scan for Host Aliases
+scan for allowPrivilegeEscalation
+scan for unconfied seccomp 
+ scan for cap sys module 
+ 
+
+---------------END FILE RUNNING--------------
+-----
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/githooks.yaml
+Invalid YAML -->  TEST_ARTIFACTS/githooks.yaml
+
+
+--------------- FILE --------------
+	--> TEST_ARTIFACTS/artifact.nfs.server.yaml
+Kubernetes YAML
+Analyzing... TEST_ARTIFACTS/artifact.nfs.server.yaml COUNT: TEST_ARTIFACTS/artifact.nfs.server.yaml15
+get valid taint secrets
+get privileged security contexts
+This is the mapping for the Key privileged ---> .spec.containers[0].securityContext.privileged
+get insecure HTTP
+ THIS IS HTTP KEY ---->  2
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import scanner; scanner.runScanner('TEST_ARTIFACTS')
+                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/claude/full/scanner.py", line 684, in runScanner
+    http_dict             = scanForHTTP( yml_ )
+  File "/home/claude/full/scanner.py", line 949, in scanForHTTP
+    line_number = parser.show_line_for_paths(path2script, http_key)
+  File "/home/claude/full/parser.py", line 336, in show_line_for_paths
+    print("This is the mapping for the Key",key,"--->",key_jsonpath_mapping[key])
+                                                       ~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: '2'
