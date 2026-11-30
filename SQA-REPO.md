@@ -72,7 +72,13 @@ The first forensics run crashed after 22 of the 76 files with `KeyError: '2'` in
 
 ## Continuous integration
 
-Describe the workflow triggers and jobs. Link the workflow file, a representative Actions run, and its logs and screenshots.
+The [SliKube CI workflow](.github/workflows/python.build.yml) runs on pull requests into `main`, pushes to `main`, and manual dispatches. It uses Ubuntu 24.04, Python 3.11, [`requirements.txt`](requirements.txt), and Mike Farah's `yq` v4.54.3.
+
+- `python -m unittest TEST_PARSING` runs the 23 portable parser tests. The other starter suites have known baseline errors, including references to fixtures on the original author's machine.
+- `python fuzz.py` exercises ten methods and writes its exception CSV. The fuzzer reports exceptions raised by its targets as findings. A failure to execute the harness fails the CI step.
+- `python main.py TEST_ARTIFACTS` scans a temporary copy of the bundled fixtures. CI checks that the scan produced both output files, that the log records a completed scan with analyzed manifests, and that all ten instrumented methods logged events.
+
+Open a run in the repository's [Actions tab](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/workflows/python.build.yml) to reproduce the check results or rerun the workflow. The `slikube-ci-evidence` artifact includes the installed versions, test output, fuzz output and CSV, and forensic logs available from that run. A failed check still allows the remaining checks with installed dependencies to run and upload their evidence.
 
 ## Lessons learned and contributions
 

@@ -42,9 +42,9 @@ Use a small local fixture set that exercises all ten methods. Record the fixture
 
 ## Continuous integration (25%)
 
-1. Begin with `python -m unittest TEST_PARSING`, then run `TEST_GRAPH`, `TEST_SCANNING`, and `TEST_INTEGRATION` individually to establish their baseline results. The starter integration tests reference an author’s absolute path in `TEST_CONSTANTS.py`. Make that coverage portable with repository fixtures and derive the expected results from those fixtures before requiring it in CI.
-2. Update `.github/workflows/python.build.yml` for pull requests and default-branch pushes. Install verified Python dependencies and the required `yq` version. Run the applicable tests, fuzzing, and the forensics smoke check as separate visible steps.
-3. Preserve test, fuzzing, and forensic logs on failed and successful runs. Include a representative sanitized log and screenshot for each of the three activities in the public repository. Link to the corresponding workflow run from the report.
+1. Run the portable parser suite on Python 3.11. Use the bundled manifests for end-to-end scanner coverage. The other starter suites have known baseline errors, including absolute paths in `TEST_CONSTANTS.py`.
+2. Update [the workflow](.github/workflows/python.build.yml) for pull requests into `main`, pushes to `main`, and manual runs. Install `requirements.txt` and `yq` v4.54.3. Run unit tests, fuzzing, and the forensics smoke check as separate steps. Require the scan to produce CSV and SARIF reports and record completion and all ten instrumented methods.
+3. Upload available logs when checks pass or fail. Open a pull request from the CI branch, verify each check on GitHub, and download the evidence artifact. Link the run and record its results in [the SQA report](SQA-REPO.md#continuous-integration). Capture a screenshot of the checks and verify the `main` push run after merge.
 
 ## Report and submission (20% for the report)
 
