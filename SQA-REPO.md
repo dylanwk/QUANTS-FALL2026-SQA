@@ -80,6 +80,8 @@ The [SliKube CI workflow](.github/workflows/python.build.yml) runs on pull reque
 
 Open a run in the repository's [Actions tab](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/workflows/python.build.yml) to reproduce the check results or rerun the workflow. The `slikube-ci-evidence` artifact includes the installed versions, test output, fuzz output and CSV, and forensic logs available from that run. A failed check still allows the remaining checks with installed dependencies to run and upload their evidence.
 
+The first GitHub-hosted run passed on Python 3.11.18. All 23 parser tests passed, the fuzzer ran 4,000 cases and recorded 14 distinct exception signatures, and the scanner analyzed 56 of 76 fixture files. The forensic log included 7,420 events from all ten instrumented methods. [Workflow run](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46509124849) · [Job log](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46509124849/job/142167363742) · [Committed log excerpt](evidence/ci-run.txt) · [Screenshot](evidence/ci-run.png)
+
 ## Lessons learned and contributions
 
 ### Lessons learned
