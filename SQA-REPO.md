@@ -12,7 +12,63 @@ List the ten methods, input generation and expected behavior, seeds, case counts
 
 ## Forensics
 
-List the ten instrumented methods, event fields, sample fixtures, and verification results. Include the command and link the forensic log and screenshot.
+### What we did
+
+Forensics means recording enough about each run to reconstruct afterwards what the program did, with what inputs and with what result. We added Python `logging` to 10 methods. All of them use one shared logger in [`myLogger.py`](myLogger.py), which writes to `forensics.log`. Each line has the same structure:
+
+```
+<timestamp with time zone> | <level> | <module>.<function> | <event details>
+```
+
+`INFO` records normal events. `WARNING` records security findings and YAML files that fail to parse.
+
+### The 10 instrumented methods
+
+| # | Method | What it logs |
+|---|---|---|
+| 1 | `scanner.runScanner` | Scan start and finish, the number of files found and analyzed, and each file skipped as invalid or not a manifest |
+| 2 | `scanner.getYAMLFiles` | The directory scanned, whether it exists, and how many YAML files were found |
+| 3 | `scanner.scanSingleManifest` | Each manifest being scanned and whether it is a valid Kubernetes file |
+| 4 | `scanner.scanForSecrets` | Whether hard-coded secrets were found and the **names** of the keys that hold them (never the values) |
+| 5 | `scanner.scanForOverPrivileges` | The number of privileged containers in each file |
+| 6 | `scanner.scanForHTTP` | The number of insecure HTTP uses in each file |
+| 7 | `parser.checkIfValidK8SYaml` | Whether each file is a valid Kubernetes manifest |
+| 8 | `parser.checkParseError` | Whether each file parsed successfully |
+| 9 | `parser.loadMultiYAML` | Each file read, the number of YAML documents loaded, and the type of any parse error |
+| 10 | `graphtaint.mineSecretGraph` | The number of secret keys, matching Helm templates and valid taints for each file |
+
+### Keeping sensitive data out of the logs
+
+The scanner's job is to find secrets, so the logs must not repeat them. Every log call records counts, file paths, key names or error types. None of them records a configuration value. [This screenshot](evidence/forensics-no-secrets.png) shows the `scanForSecrets` warnings listing keys such as `postgresql-password` without their values.
+
+### How to reproduce
+
+From the repository root, with the dependencies installed and `yq` v4 on `PATH`:
+
+```bash
+rm -f forensics.log
+python main.py TEST_ARTIFACTS > evidence/scan-output.txt 2>&1; echo "exit code: $?"
+grep "scan finished" forensics.log
+cut -d'|' -f3 forensics.log | sort | uniq -c
+```
+
+### Results
+
+- The run exits with code 0. It finds 76 YAML files in `TEST_ARTIFACTS/` and fully analyzes 56. The other 20 are skipped as invalid YAML or files that are not Kubernetes manifests.
+- The log has 7,420 events, and all 10 methods appear in it.
+- **Behavior is unchanged.** We ran the scanner on `TEST_ARTIFACTS/` with and without the logging. The `slikube_results.csv` and `SLIKUBE.sarif` outputs were byte-for-byte identical, so the logging only records what happens and changes no result.
+
+### Bug found while capturing evidence
+
+The first forensics run crashed after 22 of the 76 files with `KeyError: '2'` in `parser.show_line_for_paths`. A debug `print` read `key_jsonpath_mapping[key]` before the function's own `.get(key)` safety check. `find_json_path_keys` deliberately skips numeric YAML keys, so a key like `'2'` is never in the mapping, and the `print` raised the error. The crash was already in the starter code; checking out the commit before the logging was added reproduces it. We changed the `print` to use `.get(key)`. The scan now completes, and the log ends with `status=scan finished | files=76 | analyzed=56`.
+
+### Evidence
+
+- [`evidence/forensics-log.txt`](evidence/forensics-log.txt): the complete forensics log
+- [`evidence/scan-output.txt`](evidence/scan-output.txt): the scanner's console output for the same run
+- [`evidence/forensics-run.png`](evidence/forensics-run.png): the run with exit code 0, the "scan finished" event and the per-method event counts
+- [`evidence/forensics-log.png`](evidence/forensics-log.png): the log format
+- [`evidence/forensics-no-secrets.png`](evidence/forensics-no-secrets.png): secret findings logged by key name only
 
 ## Continuous integration
 
@@ -20,4 +76,16 @@ Describe the workflow triggers and jobs. Link the workflow file, a representativ
 
 ## Lessons learned and contributions
 
-Summarize what the team learned, what each person contributed, and any remaining limitations.
+### Lessons learned
+
+**Forensics evidence has to be checked, not assumed.** Our first forensics log looked fine at a glance, but it ended in the middle of the scan. The program had crashed after 22 of 76 files, so the log never showed the scan finishing. We only noticed because we checked for the final "scan finished" event. Now we know to treat a log that doesn't show a clean finish as a failed run.
+
+**Adding logging should not change what the program does.** To prove ours didn't, we ran the scanner with and without the logging and compared the output files byte for byte. They were identical. Doing that gave us more confidence than just eyeballing our results.
+
+**Logs can leak what you are trying to protect.** The scanner exists to find hard coded passwords, so logging the values it finds would have copied those secrets into a new file. So we logged only key names and counts.
+
+**Debug code can be a bug.** The crash we fixed came from a leftover `print` statement. The function already had a safe `.get()` check, but the debug line above it skipped that check.
+
+### Contributions
+
+- **Aubrey Foote:** Found and fixed the `KeyError` crash in `parser.show_line_for_paths` that stopped the scanner partway through. Re ran the forensics demo to capture a complete log and screenshots. Verified that the logging leaves the scanner's output unchanged. Wrote the forensics section of this report.
