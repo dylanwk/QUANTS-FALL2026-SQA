@@ -1,37 +1,81 @@
-name: Build KubeTaint  
+name: SliKube CI
 
 on:
   push:
-    branches: [ slikube-enhancement, master ]
+    branches: [main]
   pull_request:
-     branches: [ master ]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-
-    runs-on: ubuntu-latest
+  quality-checks:
+    name: Tests, fuzzing, and forensics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
 
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python 3.11
-      uses: actions/setup-python@v2
-      with:
-        python-version: 3.11
-    # - name: Install Conda
-    #   uses: conda-incubator/setup-miniconda@v2
-        
-    - name: Install Python Dependencies
-      run: | 
-        # conda env create -f environment.yml
-        # conda activate slikube-enhancement        
-        python -m pip install --upgrade pip
-        pip install flake8 pytest
-        pip install requests
-        pip install pandas
-        pip install PyYAML
-        pip install ruamel.yaml
-        pip install pathlib
-        # if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Run integration and taint-related tests 
-      run: |
-        python TEST_PARSING.py  
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Python dependencies
+        id: dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/sqa-evidence" "$RUNNER_TEMP/sqa-scan"
+          python --version | tee "$RUNNER_TEMP/sqa-evidence/environment.txt"
+          python -m pip install -r requirements.txt 2>&1 | tee "$RUNNER_TEMP/sqa-evidence/dependency-install.txt"
+          python -m pip freeze >> "$RUNNER_TEMP/sqa-evidence/environment.txt"
+
+      - name: Install yq v4.54.3
+        id: yq
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64 \
+            --output "$RUNNER_TEMP/yq"
+          chmod +x "$RUNNER_TEMP/yq"
+          "$RUNNER_TEMP/yq" --version | tee -a "$RUNNER_TEMP/sqa-evidence/environment.txt"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Run parser unit tests
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: python -m unittest TEST_PARSING 2>&1 | tee "$RUNNER_TEMP/sqa-evidence/parser-tests.txt"
+
+      - name: Fuzz ten methods
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          cd "$RUNNER_TEMP/sqa-evidence"
+          python "$GITHUB_WORKSPACE/fuzz.py" 2>&1 | tee fuzz-output.txt
+          test -s fuzz-crashes.csv
+
+      - name: Scan fixtures and verify forensic events
+        if: ${{ !cancelled() && steps.yq.outcome == 'success' }}
+        run: |
+          cd "$RUNNER_TEMP/sqa-scan"
+          cp -R "$GITHUB_WORKSPACE/TEST_ARTIFACTS" .
+          python "$GITHUB_WORKSPACE/main.py" TEST_ARTIFACTS > ../sqa-evidence/scan-output.txt 2>&1
+          test -s SLIKUBE.sarif
+          test -s TEST_ARTIFACTS/slikube_results.csv
+          grep -E 'status=scan finished.*analyzed=[1-9][0-9]*$' forensics.log
+          awk -F ' *[|] *' '{ print $3 }' forensics.log | sort | uniq -c | tee ../sqa-evidence/forensics-methods.txt
+          test "$(wc -l < ../sqa-evidence/forensics-methods.txt)" -eq 10
+
+      - name: Upload CI evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: slikube-ci-evidence
+          path: |
+            ${{ runner.temp }}/sqa-evidence/*.txt
+            ${{ runner.temp }}/sqa-evidence/fuzz-crashes.csv
+            ${{ runner.temp }}/sqa-scan/forensics.log

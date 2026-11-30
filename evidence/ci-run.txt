@@ -1,0 +1,36 @@
+SliKube CI — GitHub Actions run #1
+Pull request #2 into main
+Commit: 05eef5e5b647a74ab8d163cb043fe85dc9ed5625
+Job result: success
+Job log: https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46509124849/job/142167363742
+
+Selected lines from the GitHub Actions job log
+
+2026-11-30T20:43:38.0033461Z Python 3.11.18
+2026-11-30T20:43:48.3380367Z yq (https://github.com/mikefarah/yq/) version v4.54.3
+2026-11-30T20:43:49.4694458Z Ran 23 tests in 0.895s
+2026-11-30T20:43:49.4694687Z OK
+2026-11-30T20:43:50.7350024Z parser.keyMiner                   21 crashing cases out of 400
+2026-11-30T20:43:50.7350495Z parser.getKeyRecursively          21 crashing cases out of 400
+2026-11-30T20:43:50.7350918Z parser.getValuesRecursively       23 crashing cases out of 400
+2026-11-30T20:43:50.7351252Z parser.getValsFromKey             25 crashing cases out of 400
+2026-11-30T20:43:50.7351557Z parser.getSingleDict4MultiDocs    74 crashing cases out of 400
+2026-11-30T20:43:50.7352086Z parser.find_json_path_keys        83 crashing cases out of 400
+2026-11-30T20:43:50.7352402Z parser.loadMultiYAML              17 crashing cases out of 400
+2026-11-30T20:43:50.7352701Z scanner.checkIfValidSecret         0 crashing cases out of 400
+2026-11-30T20:43:50.7352998Z scanner.scanForSecrets            21 crashing cases out of 400
+2026-11-30T20:43:50.7353275Z scanner.runScanner               400 crashing cases out of 400
+2026-11-30T20:43:50.7353538Z 14 unique crashes written to fuzz-crashes.csv
+2026-11-30T20:44:14.6612809Z 2026-11-30T20:44:14+0000 | INFO | scanner.runScanner | dir=TEST_ARTIFACTS | status=scan finished | files=76 | analyzed=56
+2026-11-30T20:44:14.6680772Z      66 graphtaint.mineSecretGraph
+2026-11-30T20:44:14.6681253Z    1084 parser.checkIfValidK8SYaml
+2026-11-30T20:44:14.6681542Z    2062 parser.checkParseError
+2026-11-30T20:44:14.6681798Z    4012 parser.loadMultiYAML
+2026-11-30T20:44:14.6682440Z       1 scanner.getYAMLFiles
+2026-11-30T20:44:14.6682726Z      22 scanner.runScanner
+2026-11-30T20:44:14.6682950Z      56 scanner.scanForHTTP
+2026-11-30T20:44:14.6683150Z      56 scanner.scanForOverPrivileges
+2026-11-30T20:44:14.6683356Z       5 scanner.scanForSecrets
+2026-11-30T20:44:14.6683545Z      56 scanner.scanSingleManifest
+2026-11-30T20:44:16.4054153Z Artifact slikube-ci-evidence has been successfully uploaded! Final size is 18185 bytes. Artifact ID is 15422376264
+2026-11-30T20:44:16.4057201Z Artifact download URL: https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46509124849/artifacts/15422376264
