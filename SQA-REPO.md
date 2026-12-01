@@ -1,14 +1,68 @@
 # SliKube SQA report
 
+## Completion status
+
+| Assignment activity | Status |
+| --- | --- |
+| Unpack the starter project | Complete. All 94 starter files were accounted for. |
+| Publish the repository and list the team | Complete. The public `QUANTS-FALL2026-SQA` repository includes the team name and all four members in [README.md](README.md). |
+| Fuzz ten methods and report bugs | Complete. `fuzz.py` runs in GitHub Actions, and the findings and reproduction steps are recorded below. |
+| Instrument ten methods for forensics | Complete. The fixture scan logged events from all ten methods. |
+| Integrate continuous integration | Complete. The workflow passed on a pull request and on the first push to `main` after merging it. |
+| Team spreadsheet and Canvas submission | Team to confirm the names and emails in the course spreadsheet and submit the public repository URL in Canvas. |
+
 ## Baseline
 
-The starter archive was unpacked and its 94 files were accounted for. All Python source files compiled with Python 3.13.13, with three existing regex escape warnings in `parser.py`. The dependency install could not resolve packages in the setup environment, so the CLI and parser tests stopped at missing imports. The assignment baseline will use Python 3.11 and `yq` v4 as described in the [setup instructions](README.md#local-setup).
+The extracted starter compiled with Python 3.13.13 and emitted three regex escape warnings in `parser.py`. Initial dependency resolution blocked execution in the setup environment. After installing the dependencies, we reran each starter suite at commit `3bc0161` using Python 3.13.13 and `yq` v4.54.3. Run each module from the repository root with `python -m unittest MODULE` after following the [README setup instructions](README.md#local-setup).
 
-Record the tested commit, dependency and `yq` versions, and the result of each test module after running the baseline.
+| Starter suite | Local result | Notes |
+| --- | --- | --- |
+| `TEST_PARSING` | 23 tests, all passed | Uses the bundled YAML fixtures. |
+| `TEST_GRAPH` | 27 tests, 27 errors | References YAML fixtures at absolute paths on the original author's machine. |
+| `TEST_SCANNING` | 115 tests, 36 errors | Errors include missing fixtures and a mismatch between the expected and returned tuple length. |
+| `TEST_INTEGRATION` | 10 tests, 10 errors | Uses the original author's fixture directory. With no files there, the scanner raises the empty-directory error described below. |
+
+On GitHub, the same commit passed the parser suite on Ubuntu 24.04 with Python 3.11.18 and `yq` v4.54.3. The run installed `jschema-to-python` 1.2.3, `numpy` 2.4.6, `pandas` 2.3.3, `ruamel.yaml` 0.18.17, `sarif-om` 1.0.4, and `typer` 0.29.3. The full installed version list is in `environment.txt` in the [CI evidence artifact](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46514716954/artifacts/15425955107).
 
 ## Fuzzing
 
-List the ten methods, input generation and expected behavior, seeds, case counts, and confirmed bugs. Include the command and link the fuzz log and screenshot.
+[`fuzz.py`](fuzz.py) uses random seed `6710` and generates 400 cases per method for 4,000 calls. The generators build nested lists and dictionaries, including some 5,000-level inputs, and mutate synthetic YAML in temporary files. They also supply scalar values, an empty directory, and missing or blank paths. The harness tracks uncaught exceptions and stores the first example for each combination of method, exception type, and message. The expected behaviors below describe what each target does on ordinary inputs. The harness checks for exceptions during execution.
+
+| Method | Input and expected behavior | Cases that raised an exception |
+| --- | --- | ---: |
+| `parser.keyMiner` | Search generated structures for `secret` and return its path when present. | 21 |
+| `parser.getKeyRecursively` | Collect keys and their nesting depths from generated structures. | 21 |
+| `parser.getValuesRecursively` | Iterate over values in generated structures. | 23 |
+| `parser.getValsFromKey` | Collect values for the `kind` key in generated mappings. | 25 |
+| `parser.getSingleDict4MultiDocs` | Combine generated lists of YAML documents into a single mapping. | 74 |
+| `parser.find_json_path_keys` | Derive paths for keys in generated structures. | 83 |
+| `parser.loadMultiYAML` | Read documents from mutated YAML and handle parse errors. | 17 |
+| `scanner.checkIfValidSecret` | Classify generated values using the scanner's secret rules. | 0 |
+| `scanner.scanForSecrets` | Return matches by key for generated mappings. | 21 |
+| `scanner.runScanner` | Handle directories with no YAML files and report an empty scan or a clear input error. | 400 |
+
+The run recorded 685 cases that raised an exception and 14 distinct exception signatures. We reproduced these bugs with small inputs:
+
+| Finding | Reproduction and observed result |
+| --- | --- |
+| Empty scan crashes on return | Pass an existing empty directory to `scanner.runScanner`. It raises `UnboundLocalError` because `sarif_json` is assigned inside the loop over files. |
+| An empty YAML sequence crashes merging | Load an `[]` document and pass the returned documents to `parser.getSingleDict4MultiDocs`. It indexes the empty sequence and raises `IndexError`. |
+| Duplicate non-string keys crash merging | Load two YAML documents that both have the key `true` and pass them to `parser.getSingleDict4MultiDocs`. It tries to append a string suffix to the boolean key and raises `TypeError`. |
+| Non-string YAML keys crash path construction | Load a YAML mapping such as `null: sample`. YAML parsing succeeds, then `parser.find_json_path_keys` passes the key to a string regex and raises `TypeError`, which also escapes `parser.loadMultiYAML`. |
+
+The CSV also records `RecursionError` from deliberately deep inputs. Those cases show a depth limit in the recursive helpers, and the distinct signatures count methods and exception messages that may share a cause.
+
+### How to reproduce
+
+Activate the environment described in the README, then run from the repository root. The temporary directory keeps newly generated evidence out of the checkout.
+
+```bash
+repo_dir=$PWD
+fuzz_dir=$(mktemp -d)
+(cd "$fuzz_dir" && python "$repo_dir/fuzz.py" | tee fuzz-output.txt)
+```
+
+The command writes `fuzz-output.txt` and `fuzz-crashes.csv` in `$fuzz_dir`. GitHub Actions also runs `fuzz.py` automatically. [Fuzz output](fuzz-output.txt) · [Exception CSV](fuzz-crashes.csv) · [Fuzz step on `main`](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46514716954/job/142187103464#step:7:1) · [Screenshot](evidence/fuzz-run.png)
 
 ## Forensics
 
@@ -82,18 +136,32 @@ Open a run in the repository's [Actions tab](https://github.com/dylanwk/QUANTS-F
 
 The first GitHub-hosted run passed on Python 3.11.18. All 23 parser tests passed, the fuzzer ran 4,000 cases and recorded 14 distinct exception signatures, and the scanner analyzed 56 of 76 fixture files. The forensic log included 7,420 events from all ten instrumented methods. [Workflow run](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46509124849) · [Job log](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46509124849/job/142167363742) · [Committed log excerpt](evidence/ci-run.txt) · [Screenshot](evidence/ci-run.png)
 
-## Lessons learned and contributions
+After PR #2 merged, the push to `main` at `3bc0161` passed the parser tests, fuzzing, forensic verification, and artifact upload. [Passing `main` run](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46514716954) · [Evidence artifact](https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46514716954/artifacts/15425955107)
 
-### Lessons learned
+## Lessons learned
 
-**Forensics evidence has to be checked, not assumed.** Our first forensics log looked fine at a glance, but it ended in the middle of the scan. The program had crashed after 22 of 76 files, so the log never showed the scan finishing. We only noticed because we checked for the final "scan finished" event. Now we know to treat a log that doesn't show a clean finish as a failed run.
+Seeded fuzzing made the failure counts repeatable, and small inputs helped us identify which exceptions shared a cause.
+Checking the final forensic event exposed an early scanner crash, and comparing the CSV and SARIF outputs verified that adding logs preserved scan results.
+Running CI on a clean GitHub runner showed why tests need bundled fixtures and why the workflow should record dependency versions with each run.
 
-**Adding logging should not change what the program does.** To prove ours didn't, we ran the scanner with and without the logging and compared the output files byte for byte. They were identical. Doing that gave us more confidence than just eyeballing our results.
+## Team contributions
 
-**Logs can leak what you are trying to protect.** The scanner exists to find hard coded passwords, so logging the values it finds would have copied those secrets into a new file. So we logged only key names and counts.
+Each teammate can add two or three sentences under their name covering what they did, how they checked it, and one takeaway. Include a link to a commit, run, or evidence file when available.
 
-**Debug code can be a bug.** The crash we fixed came from a leftover `print` statement. The function already had a safe `.get()` check, but the debug line above it skipped that check.
+### Nicholas Jebeles
 
-### Contributions
+I wrote the code fuzz.py that fuzzes 10 methods with 400 seeded cases each. I then uploaded the fuzzing results. I also added the logging calls and myLogger.py for the forensics methods. I checked the fuzzer by running it twice with the same seed and confirming identical results, and the CI run found the same 14 crashes. My main takeaway was that most crashes came from the assumption that YAML keys are always strings and that valid YAML with a null key was enough to crash the scanner.
 
-- **Aubrey Foote:** Found and fixed the `KeyError` crash in `parser.show_line_for_paths` that stopped the scanner partway through. Re ran the forensics demo to capture a complete log and screenshots. Verified that the logging leaves the scanner's output unchanged. Wrote the forensics section of this report.
+### Dylan Walker
+
+> Add your contribution here. Describe the repository, workflow, report, or submission work you handled and how you verified it.
+
+### Aubrey Foote
+
+Found and fixed the `KeyError` crash in `parser.show_line_for_paths` that stopped the scanner partway through. Re ran the forensics demo to capture a complete log and screenshots. Verified that the logging leaves the scanner's output unchanged. Wrote the forensics section of this report.
+
+> Add any detail or takeaway you want to include about the forensic checks or the scanner fix.
+
+### Josh Daniels
+
+> Add your contribution here. If you worked on baseline tests or CI, describe a check you ran and what the results showed.
