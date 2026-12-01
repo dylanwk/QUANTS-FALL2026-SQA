@@ -154,7 +154,7 @@ I wrote the code fuzz.py that fuzzes 10 methods with 400 seeded cases each. I th
 
 ### Dylan Walker
 
-> Add your contribution here. Describe the repository, workflow, report, or submission work you handled and how you verified it.
+I set up and organized the projects GitHub repository and implemented a GitHub Actions CI workflow to automatically run parser tests, fuzzing, and forensic checks. Validated the configuration and confirmed all checks passed successfully on the main branch. Through this process, I gained a better understanding of how automated testing and continuous integration improve software reliability. Complete CI run -> https://github.com/dylanwk/QUANTS-FALL2026-SQA/actions/runs/46514716954
 
 ### Aubrey Foote
 
