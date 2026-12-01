@@ -150,7 +150,7 @@ Each teammate can add two or three sentences under their name covering what they
 
 ### Nicholas Jebeles
 
-> Add your contribution here. If you worked on fuzzing, describe the targets or inputs you chose and a finding you investigated.
+I wrote the code fuzz.py that fuzzes 10 methods with 400 seeded cases each. I then uploaded the fuzzing results. I also added the logging calls and myLogger.py for the forensics methods. I checked the fuzzer by running it twice with the same seed and confirming identical results, and the CI run found the same 14 crashes. My main takeaway was that most crashes came from the assumption that YAML keys are always strings and that valid YAML with a null key was enough to crash the scanner.
 
 ### Dylan Walker
 
