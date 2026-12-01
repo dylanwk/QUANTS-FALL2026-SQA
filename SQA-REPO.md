@@ -162,6 +162,6 @@ Found and fixed the `KeyError` crash in `parser.show_line_for_paths` that stoppe
 
 > Add any detail or takeaway you want to include about the forensic checks or the scanner fix.
 
-### Josh Daniels
+### Josh Daniel
 
-> Add your contribution here. If you worked on baseline tests or CI, describe a check you ran and what the results showed.
+I set up the environment and ran the baseline tests on the starter code. At commit 3bc0161, with Python 3.13.13 and yq v4.54.3, I ran all four starter suites. TEST_PARSING passed all 23 tests. TEST_GRAPH (27 errors), TEST_SCANNING (36 errors out of 115) and TEST_INTEGRATION (10 errors) failed mainly because they look for fixture files at absolute paths on the original author's machine. I also confirmed that the parser suite passed on the clean GitHub runner (Ubuntu 24.04, Python 3.11.18). That's why CI runs only TEST_PARSING from the starter suites. My takeaway is that tests are only as portable as their fixtures: a suite that depends on one person's file paths stops telling you anything once the code moves.
